@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Belajar Matematika - Kelas 1 SMP</title>
+    <!-- Tailwind CSS CDN untuk desain responsif modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            50: '#f0fdf4',
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar & transisi halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900 min-h-screen flex flex-col">
+
+    <!-- MODAL PESAN / KONFIRMASI KUSTOM (Pengganti alert & confirm) -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 fade-in border border-slate-100">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="modalIconWrap" class="w-10 h-10 rounded-xl flex items-center justify-center bg-brand-100 text-brand-600">
+                    <i id="modalIcon" data-lucide="info" class="w-5 h-5"></i>
+                </div>
+                <h3 id="modalTitle" class="font-display font-bold text-lg text-slate-900">Informasi</h3>
+            </div>
+            <p id="modalMessage" class="text-slate-600 text-sm leading-relaxed mb-6">Pesan informasi.</p>
+            <div id="modalActions" class="flex justify-end gap-3">
+                <button id="modalCancelBtn" class="hidden px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Batal</button>
+                <button id="modalConfirmBtn" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGASI UTAMA -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:scale-105 transition">
+                    <i data-lucide="calculator" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-extrabold text-base sm:text-lg text-slate-900 leading-tight">Ruang Belajar Matematika</h1>
+                    <p class="text-xs font-medium text-slate-500">Kurikulum SMP Kelas VII (1 SMP)</p>
+                </div>
+            </button>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-1.5 bg-slate-100/80 p-1 rounded-xl">
+                <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                    <i data-lucide="home" class="w-4 h-4"></i> Beranda
+                </button>
+                <button onclick="navigateTo('materi')" data-nav="materi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> Materi & Contoh
+                </button>
+                <button onclick="navigateTo('latihan')" data-nav="latihan" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                    <i data-lucide="pen-tool" class="w-4 h-4"></i> Evaluasi & Latihan
+                </button>
+                <button onclick="navigateTo('progres')" data-nav="progres" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                    <i data-lucide="award" class="w-4 h-4"></i> Progres Saya
+                </button>
+            </nav>
+
+            <!-- Badge Status Tersimpan -->
+            <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Tersimpan Lokal</span>
+            </div>
+        </div>
+
+        <!-- Navigasi Mobile (Bottom Bar / Scrollable Tab) -->
+        <div class="md:hidden border-t border-slate-100 bg-white px-2 py-1.5 flex justify-around">
+            <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold flex flex-col items-center gap-1">
+                <i data-lucide="home" class="w-4 h-4"></i> Beranda
+            </button>
+            <button onclick="navigateTo('materi')" data-nav="materi" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold flex flex-col items-center gap-1">
+                <i data-lucide="book-open" class="w-4 h-4"></i> Materi
+            </button>
+            <button onclick="navigateTo('latihan')" data-nav="latihan" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold flex flex-col items-center gap-1">
+                <i data-lucide="pen-tool" class="w-4 h-4"></i> Latihan
+            </button>
+            <button onclick="navigateTo('progres')" data-nav="progres" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold flex flex-col items-center gap-1">
+                <i data-lucide="award" class="w-4 h-4"></i> Progres
+            </button>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== HALAMAN 1: BERANDA ==================== -->
+        <section id="view-beranda" class="view-section fade-in space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-700 text-white p-6 sm:p-10 shadow-xl shadow-brand-600/15">
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm border border-white/20">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Belajar Mandiri Tanpa Batas Waktu
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight">
+                        Kuasai Matematika Kelas 1 SMP dengan Cara yang Mudah & Terstruktur
+                    </h2>
+                    <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
+                        Pelajari 6 bab inti Matematika kelas VII lengkap dengan rangkuman konsep, contoh soal pembahasan bertahap, serta 36 bank soal evaluasi interaktif.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="navigateTo('materi')" class="px-5 py-3 rounded-xl bg-white text-brand-700 font-bold text-sm shadow-md hover:bg-brand-50 transition flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-4 h-4"></i> Mulai Baca Materi
+                        </button>
+                        <button onclick="navigateTo('latihan')" class="px-5 py-3 rounded-xl bg-brand-900/40 hover:bg-brand-900/60 border border-white/25 text-white font-bold text-sm transition flex items-center gap-2">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i> Mulai Latihan Soal
+                        </button>
+                    </div>
+                </div>
+                <!-- Dekorasi Geometris -->
+                <div class="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 items-center justify-center opacity-20 pointer-events-none">
+                    <i data-lucide="shapes" class="w-56 h-56"></i>
+                </div>
+            </div>
+
+            <!-- Ringkasan Statistik Cepat -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs font-medium text-slate-500">Materi Terbaca</p>
+                    <p id="statMateriCount" class="font-display font-extrabold text-2xl text-slate-900 mt-0.5">0 / 6 Bab</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs font-medium text-slate-500">Sesi Evaluasi</p>
+                    <p id="statQuizCount" class="font-display font-extrabold text-2xl text-slate-900 mt-0.5">0 Kali</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+                        <i data-lucide="trophy" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs font-medium text-slate-500">Nilai Tertinggi</p>
+                    <p id="statBestScore" class="font-display font-extrabold text-2xl text-slate-900 mt-0.5">-</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3">
+                        <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs font-medium text-slate-500">Soal Perlu Diulang</p>
+                    <p id="statWrongCount" class="font-display font-extrabold text-2xl text-slate-900 mt-0.5">0 Soal</p>
+                </div>
+            </div>
+
+            <!-- Daftar Bab Pembelajaran -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Daftar Bab Kelas 1 SMP</h3>
+                        <p class="text-sm text-slate-500">Klik salah satu bab untuk mempelajari materi dan contoh soal bertahap.</p>
+                    </div>
+                </div>
+                <div id="homeBabGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Diisi otomatis via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HALAMAN 2: MATERI & CONTOH SOAL ==================== -->
+        <section id="view-materi" class="view-section hidden fade-in space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                <div>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Materi & Contoh Soal Bertahap</h2>
+                    <p class="text-sm text-slate-500">Pilih bab di bawah ini untuk belajar mandiri dan tandai selesai setelah memahaminya.</p>
+                </div>
+                <button id="markCompleteBtn" onclick="toggleCurrentBabComplete()" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 shrink-0">
+                    <!-- Dinamis -->
+                </button>
+            </div>
+
+            <!-- Tab Selector Bab -->
+            <div id="materiTabContainer" class="flex gap-2 overflow-x-auto pb-2">
+                <!-- Diisi via JS -->
+            </div>
+
+            <!-- Konten Materi Aktif -->
+            <div id="materiContentArea" class="space-y-6">
+                <!-- Diisi via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== HALAMAN 3: EVALUASI & LATIHAN ==================== -->
+        <section id="view-latihan" class="view-section hidden fade-in">
+            
+            <!-- SUB-TAMPILAN A: PENGATURAN KUIS -->
+            <div id="quizSetupPanel" class="max-w-3xl mx-auto space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="space-y-1">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">Mode Evaluasi Mandiri</span>
+                        <h2 class="font-display font-extrabold text-2xl text-slate-900">Pengaturan Sesi Latihan Soal</h2>
+                        <p class="text-sm text-slate-500">Urutan soal dan posisi pilihan jawaban (A, B, C, D) diacak otomatis setiap sesi.</p>
+                    </div>
+
+                    <!-- Pilih Topik / Mode -->
+                    <div class="space-y-2.5">
+                        <label class="block text-sm font-bold text-slate-700">1. Pilih Fokus Materi Soal</label>
+                        <select id="quizTopicSelect" class="w-full p-3.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            <option value="all">Semua Bab (Campuran Lengkap Kelas 1 SMP)</option>
+                            <option value="Bab 1">Bab 1: Bilangan Bulat & Pecahan</option>
+                            <option value="Bab 2">Bab 2: Bentuk Aljabar</option>
+                            <option value="Bab 3">Bab 3: Persamaan & Pertidaksamaan Linear Satu Variabel</option>
+                            <option value="Bab 4">Bab 4: Perbandingan & Aritmetika Sosial</option>
+                            <option value="Bab 5">Bab 5: Garis, Sudut & Bangun Datar</option>
+                            <option value="Bab 6">Bab 6: Penyajian Data (Statistika Dasar)</option>
+                        </select>
+                    </div>
+
+                    <!-- Pilih Jumlah Soal -->
+                    <div class="space-y-2.5">
+                        <label class="block text-sm font-bold text-slate-700">2. Pilih Jumlah Soal Evaluasi</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button type="button" onclick="selectQuestionCount(10)" data-qcount="10" class="qcount-btn p-4 rounded-2xl border-2 text-center transition">
+                                <span class="block font-display font-extrabold text-2xl">10</span>
+                                <span class="text-xs font-medium text-slate-500">Soal (Cepat)</span>
+                            </button>
+                            <button type="button" onclick="selectQuestionCount(20)" data-qcount="20" class="qcount-btn p-4 rounded-2xl border-2 text-center transition">
+                                <span class="block font-display font-extrabold text-2xl">20</span>
+                                <span class="text-xs font-medium text-slate-500">Soal (Standar)</span>
+                            </button>
+                            <button type="button" onclick="selectQuestionCount(30)" data-qcount="30" class="qcount-btn p-4 rounded-2xl border-2 text-center transition">
+                                <span class="block font-display font-extrabold text-2xl">30</span>
+                                <span class="text-xs font-medium text-slate-500">Soal (Lengkap)</span>
+                            </button>
+                        </div>
+                        <p id="topicNoteText" class="text-xs text-slate-500">Tersedia total 36 bank soal terverifikasi.</p>
+                    </div>
+
+                    <!-- Tombol Mulai -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button onclick="startNewQuiz('normal')" class="flex-1 py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-600/20 transition flex items-center justify-center gap-2">
+                            <i data-lucide="play" class="w-4 h-4"></i> Mulai Evaluasi Baru
+                        </button>
+                        <button id="retryWrongSetupBtn" onclick="startNewQuiz('wrong_only')" class="hidden py-3.5 px-5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Ulangi Soal Salah (<span id="retryWrongBadge">0</span>)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAMPILAN B: MENGERJAKAN KUIS -->
+            <div id="quizActivePanel" class="hidden max-w-4xl mx-auto space-y-5">
+                <!-- Header Progres Kuis -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="quizModeBadge" class="px-3 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold">Evaluasi</span>
+                        <span class="text-sm font-semibold text-slate-600">Soal <span id="currentQNum" class="text-slate-900 font-bold">1</span> dari <span id="totalQNum" class="text-slate-900 font-bold">10</span></span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-32 sm:w-48 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="quizProgressBar" class="h-full bg-brand-600 transition-all duration-300" style="width: 10%"></div>
+                        </div>
+                        <button onclick="confirmQuitQuiz()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition">
+                            Keluar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigasi Nomor Soal (Pills) -->
+                <div id="questionPills" class="flex flex-wrap gap-1.5 bg-white p-3.5 rounded-2xl border border-slate-200/80">
+                    <!-- Diisi via JS -->
+                </div>
+
+                <!-- Kartu Soal -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span id="questionTopicTag" class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Bab 1</span>
+                        <span id="questionAnsweredStatus" class="text-xs font-medium text-slate-400">Belum dijawab</span>
+                    </div>
+
+                    <div id="questionText" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                        <!-- Teks Soal -->
+                    </div>
+
+                    <!-- Pilihan Jawaban -->
+                    <div id="optionsContainer" class="space-y-3">
+                        <!-- Pilihan A, B, C, D -->
+                    </div>
+
+                    <!-- Navigasi Sebelumnya / Selanjutnya -->
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <button id="prevQBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition flex items-center gap-1.5 disabled:opacity-40">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
+                        </button>
+
+                        <button id="nextQBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition flex items-center gap-1.5">
+                            Selanjutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+
+                        <button id="finishQuizBtn" onclick="submitQuiz()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center gap-1.5">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Selesai & Koreksi
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAMPILAN C: HASIL EVALUASI & PEMBAHASAN -->
+            <div id="quizResultPanel" class="hidden max-w-4xl mx-auto space-y-6">
+                <!-- Kartu Skor Utama -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm text-center space-y-5">
+                    <div id="resultBadgeIcon" class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-emerald-100 text-emerald-600">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Hasil Evaluasi Otomatis</p>
+                        <h2 id="resultScoreDisplay" class="font-display font-extrabold text-5xl sm:text-6xl text-slate-900 mt-1">100</h2>
+                        <p id="resultPredicate" class="text-base font-bold text-emerald-600 mt-2">Sangat Memuaskan!</p>
+                    </div>
+
+                    <!-- Rincian Benar / Salah -->
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                            <span class="block text-xs text-slate-500">Total Soal</span>
+                            <span id="resTotalQ" class="font-display font-bold text-lg text-slate-900">10</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                            <span class="block text-xs text-emerald-700">Benar</span>
+                            <span id="resCorrectQ" class="font-display font-bold text-lg text-emerald-700">8</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
+                            <span class="block text-xs text-rose-700">Salah</span>
+                            <span id="resWrongQ" class="font-display font-bold text-lg text-rose-700">2</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Pasca Evaluasi -->
+                    <div class="pt-3 flex flex-wrap justify-center gap-3">
+                        <button id="retryCurrentWrongBtn" onclick="retrySessionWrongQuestions()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md shadow-rose-600/20 transition flex items-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Ulangi Soal yang Salah (<span id="sessionWrongCount">0</span>)
+                        </button>
+                        <button onclick="resetToQuizSetup()" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Latihan Sesi Baru
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pembahasan Lengkap Setiap Nomor -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-bold text-xl text-slate-900">Kunci Jawaban & Pembahasan Lengkap</h3>
+                        <div class="flex gap-2">
+                            <button onclick="filterReview('all')" id="revFilterAll" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">Semua</button>
+                            <button onclick="filterReview('wrong')" id="revFilterWrong" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600">Yang Salah Saja</button>
+                        </div>
+                    </div>
+                    <div id="reviewListContainer" class="space-y-4">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HALAMAN 4: PROGRES SAYA ==================== -->
+        <section id="view-progres" class="view-section hidden fade-in space-y-6">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-extrabold text-2xl text-slate-900">Catatan Progres Belajar</h2>
+                    <p class="text-sm text-slate-500">Seluruh data belajar dan nilai tersimpan secara otomatis di perangkat ini.</p>
+                </div>
+                <button onclick="confirmResetProgress()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition flex items-center gap-2 self-start sm:self-auto">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i> Reset Semua Progres
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Progres Penguasaan Materi -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+                    <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                        <i data-lucide="book-check" class="w-5 h-5 text-brand-600"></i> Ketuntasan Materi per Bab
+                    </h3>
+                    <div id="progressBabList" class="space-y-3">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+
+                <!-- Daftar Soal Salah Tersimpan -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                            <i data-lucide="alert-circle" class="w-5 h-5 text-rose-600"></i> Bank Soal Perlu Diulang
+                        </h3>
+                        <button id="progresRetryWrongBtn" onclick="startWrongFromProgress()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition disabled:opacity-40">
+                            Latih Sekarang
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-500">Soal yang pernah dijawab salah akan otomatis masuk ke daftar ini hingga kamu berhasil menjawabnya dengan benar.</p>
+                    <div id="savedWrongList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Riwayat Nilai Evaluasi -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+                <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                    <i data-lucide="history" class="w-5 h-5 text-emerald-600"></i> Riwayat Hasil Evaluasi
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-xs font-bold text-slate-500 uppercase">
+                                <th class="py-3 px-4">Waktu Selesai</th>
+                                <th class="py-3 px-4">Topik / Mode</th>
+                                <th class="py-3 px-4">Jumlah Soal</th>
+                                <th class="py-3 px-4">Benar / Salah</th>
+                                <th class="py-3 px-4">Nilai Akhir</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Diisi via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200/80 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p class="font-semibold text-slate-700">Ruang Belajar Matematika &copy; 2026 — Media Belajar Mandiri Siswa Kelas 1 SMP</p>
+            <p>100% Berjalan di Browser &bull; Mendukung Penyimpanan Offline & GitHub Pages</p>
+        </div>
+    </footer>
+
+    <!-- ==================== DATABASE MATERI & BANK SOAL (JAVASCRIPT) ==================== -->
+    <script>
+        // =========================================================================
+        // 1. DATA MATERI LENGKAP & CONTOH SOAL BERTAHAP (6 BAB KELAS 1 SMP)
+        // =========================================================================
+        const MATERI_DATA = [
+            {
+                id: "bab1",
+                kode: "Bab 1",
+                judul: "Bilangan Bulat & Pecahan",
+                ikon: "hash",
+                warna: "blue",
+                ringkasan: "Memahami operasi hitung bilangan bulat positif dan negatif, sifat operasi, KPK & FPB, serta pecahan biasa, desimal, dan persen.",
+                konsepInti: [
+                    {
+                        subjudul: "1. Garis Bilangan & Perbandingan Bilangan Bulat",
+                        isi: "Bilangan bulat terdiri atas bilangan bulat negatif (..., -3, -2, -1), nol (0), dan bilangan bulat positif (1, 2, 3, ...). Pada garis bilangan mendatar, semakin ke kanan nilainya semakin besar, dan semakin ke kiri nilainya semakin kecil. Contoh: -15 lebih kecil daripada -4 (-15 < -4)."
+                    },
+                    {
+                        subjudul: "2. Aturan Operasi Hitung Bilangan Bulat",
+                        isi: "• Penjumlahan & Pengurangan: Mengurangi bilangan negatif sama dengan menjumlahkan lawannya, contoh: a - (-b) = a + b.\n• Perkalian & Pembagian: Tanda sama menghasilkan positif (+) × (+) = (+) dan (-) × (-) = (+). Tanda berbeda menghasilkan negatif (+) × (-) = (-) dan (-) × (+) = (-)."
+                    },
+                    {
+                        subjudul: "3. Urutan Operasi Hitung (PEMDAS / KABATAKU)",
+                        isi: "Kerjakan secara berurutan: (1) Tanda kurung, (2) Perpangkatan/Akar, (3) Perkalian atau Pembagian dari kiri ke kanan, (4) Penjumlahan atau Pengurangan dari kiri ke kanan."
+                    },
+                    {
+                        subjudul: "4. Operasi Pecahan",
+                        isi: "• Penjumlahan/Pengurangan pecahan: Samakan penyebut menggunakan KPK terlebih dahulu.\n• Perkalian pecahan: Pembilang × pembilang, penyebut × penyebut.\n• Pembagian pecahan: Kalikan dengan kebalikan pecahan pembagi (a/b ÷ c/d = a/b × d/c)."
+                    }
+                ],
+                contohSoal: [
+                    {
+                        pertanyaan: "Suhu di dalam kulkas adalah -4°C. Saat listrik padam, suhu naik 3°C setiap 10 menit. Berapa suhu di dalam kulkas setelah 30 menit?",
+                        langkah: [
+                            "Langkah 1: Hitung berapa kali kenaikan suhu terjadi selama 30 menit → 30 menit ÷ 10 menit = 3 kali kenaikan.",
+                            "Langkah 2: Hitung total kenaikan suhu → 3 × 3°C = +9°C.",
+                            "Langkah 3: Jumlahkan suhu awal dengan kenaikan suhu → -4°C + 9°C = 5°C.",
+                            "Jadi, suhu di dalam kulkas setelah 30 menit adalah 5°C."
+                        ]
+                    },
+                    {
+                        pertanyaan: "Tentukan hasil dari: -18 + 24 ÷ (-6) × 2",
+                        langkah: [
+                            "Langkah 1: Kerjakan pembagian dan perkalian terlebih dahulu dari sebelah kiri: 24 ÷ (-6) = -4.",
+                            "Langkah 2: Lanjutkan perkalian hasil tadi dengan 2: (-4) × 2 = -8.",
+                            "Langkah 3: Terakhir, jumlahkan dengan -18: -18 + (-8) = -26.",
+                            "Jadi, hasil akhirnya adalah -26."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "bab2",
+                kode: "Bab 2",
+                judul: "Bentuk Aljabar",
+                ikon: "variable",
+                warna: "indigo",
+                ringkasan: "Mengenal unsur aljabar (variabel, koefisien, konstanta, suku sejenis) serta menyederhanakan penjumlahan, pengurangan, dan perkalian aljabar.",
+                konsepInti: [
+                    {
+                        subjudul: "1. Unsur-Unsur Bentuk Aljabar",
+                        isi: "Perhatikan bentuk 5x - 3y + 7:\n• Variabel: Huruf pengganti bilangan yang belum diketahui nilainya (x dan y).\n• Koefisien: Bilangan di depan variabel (koefisien x adalah 5, koefisien y adalah -3).\n• Konstanta: Bilangan tetap yang tidak memuat variabel (+7)."
+                    },
+                    {
+                        subjudul: "2. Suku Sejenis",
+                        isi: "Suku-suku dikatakan sejenis jika memiliki variabel dan pangkat variabel yang sama persis. Contoh: 4x² dan -7x² adalah suku sejenis, sedangkan 4x² dan 4x bukan suku sejenis."
+                    },
+                    {
+                        subjudul: "3. Operasi Penjumlahan, Pengurangan & Perkalian",
+                        isi: "• Penjumlahan dan pengurangan hanya dapat dilakukan pada suku-suku sejenis dengan menjumlahkan/mengurangkan koefisiennya.\n• Perkalian menggunakan sifat distributif: a(b + c) = ab + ac dan (x + a)(x + b) = x² + (a + b)x + ab."
+                    }
+                ],
+                contohSoal: [
+                    {
+                        pertanyaan: "Sederhanakan bentuk aljabar berikut: 3(2x - 4) - 2(x - 5)",
+                        langkah: [
+                            "Langkah 1: Jabarkan kurung pertama menggunakan sifat distributif → 3(2x) - 3(4) = 6x - 12.",
+                            "Langkah 2: Jabarkan kurung kedua (perhatikan tanda negatif di depan angka 2) → -2(x) + (-2)(-5) = -2x + 10.",
+                            "Langkah 3: Gabungkan dan kelompokkan suku yang sejenis → (6x - 2x) + (-12 + 10).",
+                            "Langkah 4: Hitung hasilnya → 4x - 2."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "bab3",
+                kode: "Bab 3",
+                judul: "Persamaan & Pertidaksamaan Linear",
+                ikon: "scale",
+                warna: "emerald",
+                ringkasan: "Menyelesaikan Persamaan Linear Satu Variabel (PLSV) dan Pertidaksamaan Linear Satu Variabel (PtLSV) serta penerapannya dalam soal cerita.",
+                konsepInti: [
+                    {
+                        subjudul: "1. Persamaan Linear Satu Variabel (PLSV)",
+                        isi: "Kalimat terbuka yang dihubungkan tanda sama dengan (=) dan hanya memiliki satu variabel berpangkat satu. Contoh: 3x + 5 = 20. Prinsip penyelesaiannya adalah kedua ruas ditambah, dikurang, dikali, atau dibagi bilangan yang sama agar variabel berdiri sendiri."
+                    },
+                    {
+                        subjudul: "2. Pertidaksamaan Linear Satu Variabel (PtLSV)",
+                        isi: "Menggunakan tanda ketidaksamaan: < (kurang dari), > (lebih dari), ≤ (kurang dari atau sama dengan), dan ≥ (lebih dari atau sama dengan)."
+                    },
+                    {
+                        subjudul: "3. Aturan Khusus Tanda Pertidaksamaan",
+                        isi: "PENTING: Jika kedua ruas pertidaksamaan dikali atau dibagi dengan BILANGAN NEGATIF, maka tanda pertidaksamaan wajib DIBALIK (misal dari < menjadi >, atau ≥ menjadi ≤)."
+                    }
+                ],
+                contohSoal: [
+                    {
+                        pertanyaan: "Tentukan nilai x yang memenuhi persamaan: 4x - 7 = 2x + 9",
+                        langkah: [
+                            "Langkah 1: Kumpulkan suku bervariabel x di ruas kiri (kurangkan kedua ruas dengan 2x) → 4x - 2x - 7 = 9 → 2x - 7 = 9.",
+                            "Langkah 2: Kumpulkan konstanta di ruas kanan (tambahkan kedua ruas dengan 7) → 2x = 9 + 7 → 2x = 16.",
+                            "Langkah 3: Bagi kedua ruas dengan 2 → x = 16 ÷ 2 = 8.",
+                            "Jadi, penyelesaiannya adalah x = 8."
+                        ]
+                    },
+                    {
+                        pertanyaan: "Tentukan himpunan penyelesaian dari pertidaksamaan: -3x + 5 ≤ 17",
+                        langkah: [
+                            "Langkah 1: Kurangkan kedua ruas dengan 5 → -3x ≤ 17 - 5 → -3x ≤ 12.",
+                            "Langkah 2: Bagi kedua ruas dengan -3. Karena dibagi bilangan negatif, tanda ≤ dibalik menjadi ≥ → x ≥ 12 ÷ (-3).",
+                            "Langkah 3: Hitung hasilnya → x ≥ -4."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "bab4",
+                kode: "Bab 4",
+                judul: "Perbandingan & Aritmetika Sosial",
+                ikon: "percent",
+                warna: "amber",
+                ringkasan: "Membedakan perbandingan senilai dan berbalik nilai, skala peta, serta menghitung untung, rugi, diskon, bunga tunggal, dan bruto-neto-tara.",
+                konsepInti: [
+                    {
+                        subjudul: "1. Perbandingan Senilai vs Berbalik Nilai",
+                        isi: "• Perbandingan Senilai: Jika besaran A naik, besaran B ikut naik (contoh: jumlah buku dan harganya). Rumus: a₁/b₁ = a₂/b₂.\n• Perbandingan Berbalik Nilai: Jika besaran A naik, besaran B justru turun (contoh: jumlah pekerja dan waktu selesai). Rumus: a₁ × b₁ = a₂ × b₂."
+                    },
+                    {
+                        subjudul: "2. Skala pada Peta",
+                        isi: "Skala = Jarak pada Peta : Jarak Sebenarnya (dalam satuan cm). Ingat: 1 km = 100.000 cm."
+                    },
+                    {
+                        subjudul: "3. Aritmetika Sosial",
+                        isi: "• Untung = Harga Jual - Harga Beli (jika Harga Jual > Harga Beli).\n• Persentase Untung = (Untung / Harga Beli) × 100%.\n• Neto (berat bersih) = Bruto (berat kotor) - Tara (berat kemasan)."
+                    }
+                ],
+                contohSoal: [
+                    {
+                        pertanyaan: "Sebuah proyek bangunan dapat diselesaikan oleh 12 pekerja dalam waktu 20 hari. Jika proyek harus selesai dalam 15 hari, berapa tambahan pekerja yang dibutuhkan?",
+                        langkah: [
+                            "Langkah 1: Identifikasi jenis perbandingan. Semakin cepat selesai (hari berkurang), pekerja harus bertambah → Perbandingan Berbalik Nilai.",
+                            "Langkah 2: Gunakan rumus a₁ × b₁ = a₂ × b₂ → 12 × 20 = P × 15.",
+                            "Langkah 3: Hitung total pekerja P → 240 = 15P → P = 240 ÷ 15 = 16 pekerja.",
+                            "Langkah 4: Hitung tambahan pekerja → 16 - 12 = 4 pekerja tambahan."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "bab5",
+                kode: "Bab 5",
+                judul: "Garis, Sudut & Bangun Datar",
+                ikon: "triangle",
+                warna: "purple",
+                ringkasan: "Hubungan antarsudut (berpenyiku, berpelurus, bertolak belakang, garis sejajar) serta keliling dan luas segitiga maupun segiempat.",
+                konsepInti: [
+                    {
+                        subjudul: "1. Hubungan Antarsudut",
+                        isi: "• Sudut Berpenyiku (Komplemen): Jumlah dua sudut = 90°.\n• Sudut Berpelurus (Suplemen): Jumlah dua sudut = 180°.\n• Sudut Bertolak Belakang: Besarnya selalu sama."
+                    },
+                    {
+                        subjudul: "2. Sudut pada Dua Garis Sejajar Dipotong Garis Lain",
+                        isi: "• Sudut Sehadap: Sama besar.\n• Sudut Dalam Berseberangan & Luar Berseberangan: Sama besar.\n• Sudut Dalam Sepihak: Jumlahnya 180°."
+                    },
+                    {
+                        subjudul: "3. Segitiga & Segiempat",
+                        isi: "• Jumlah ketiga sudut dalam segitiga selalu 180°.\n• Luas Segitiga = ½ × alas × tinggi.\n• Luas Trapesium = ½ × (jumlah sisi sejajar) × tinggi.\n• Luas Belah Ketupat / Layang-layang = ½ × d₁ × d₂."
+                    }
+                ],
+                contohSoal: [
+                    {
+                        pertanyaan: "Dua sudut saling berpelurus memiliki besar (3x + 15)° dan (2x + 10)°. Tentukan besar sudut yang pertama!",
+                        langkah: [
+                            "Langkah 1: Ingat jumlah sudut berpelurus adalah 180° → (3x + 15) + (2x + 10) = 180.",
+                            "Langkah 2: Sederhanakan persamaan → 5x + 25 = 180 → 5x = 155 → x = 31.",
+                            "Langkah 3: Substitusikan x = 31 ke sudut pertama → 3(31) + 15 = 93 + 15 = 108°."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "bab6",
+                kode: "Bab 6",
+                judul: "Penyajian Data (Statistika)",
+                ikon: "bar-chart-3",
+                warna: "rose",
+                ringkasan: "Membaca dan menafsirkan data dari tabel frekuensi, diagram batang, diagram garis, dan diagram lingkaran (persen dan derajat).",
+                konsepInti: [
+                    {
+                        subjudul: "1. Jenis Penyajian Data",
+                        isi: "• Diagram Batang: Membandingkan data antar kategori.\n• Diagram Garis: Melihat perkembangan/perubahan data dari waktu ke waktu.\n• Diagram Lingkaran: Melihat proporsi bagian terhadap keseluruhan."
+                    },
+                    {
+                        subjudul: "2. Menghitung Nilai pada Diagram Lingkaran",
+                        isi: "• Jika dalam Persen (%): Total satu lingkaran penuh = 100%. Nilai Bagian = (Persen Bagian / 100%) × Total Seluruh Data.\n• Jika dalam Derajat (°): Total satu lingkaran penuh = 360°. Nilai Bagian = (Derajat Bagian / 360°) × Total Seluruh Data."
+                    }
+                ],
+                contohSoal: [
+                    {
+                        pertanyaan: "Dalam diagram lingkaran ekstrakurikuler 200 siswa SMP, Basket 90°, Futsal 126°, Paskibra 54°, dan sisanya Pramuka. Berapa banyak siswa yang mengikuti Pramuka?",
+                        langkah: [
+                            "Langkah 1: Hitung besar sudut Pramuka → 360° - (90° + 126° + 54°) = 360° - 270° = 90°.",
+                            "Langkah 2: Hitung jumlah siswa Pramuka → (90° / 360°) × 200 siswa.",
+                            "Langkah 3: Sederhanakan → ¼ × 200 = 50 siswa."
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. BANK SOAL INTERAKTIF (36 SOAL TERVERIFIKASI — 6 SOAL PER BAB)
+        // Setiap soal memiliki id unik, bab, pertanyaan, 4 opsi, indeks jawaban benar, dan pembahasan langkah demi langkah.
+        // =========================================================================
+        const BANK_SOAL = [
+            // --- BAB 1: BILANGAN BULAT & PECAHAN ---
+            {
+                id: "S01", bab: "Bab 1",
+                soal: "Hasil dari -24 + 36 ÷ (-4) × 3 adalah ....",
+                opsi: ["-51", "-3", "3", "51"],
+                benar: 0,
+                pembahasan: "Kerjakan pembagian dan perkalian terlebih dahulu dari kiri:\n1) 36 ÷ (-4) = -9\n2) -9 × 3 = -27\n3) -24 + (-27) = -51."
+            },
+            {
+                id: "S02", bab: "Bab 1",
+                soal: "Suhu udara di puncak gunung pada pukul 04.00 adalah -6°C. Setiap jam suhu udara naik 2°C. Suhu udara di puncak gunung pada pukul 09.00 adalah ....",
+                opsi: ["4°C", "6°C", "-16°C", "10°C"],
+                benar: 0,
+                pembahasan: "Selisih waktu dari 04.00 ke 09.00 adalah 5 jam.\nKenaikan suhu = 5 × 2°C = 10°C.\nSuhu akhir = -6°C + 10°C = 4°C."
+            },
+            {
+                id: "S03", bab: "Bab 1",
+                soal: "Dalam kompetisi matematika, jawaban benar diberi skor 4, salah diberi skor -2, dan tidak dijawab diberi skor -1. Dari 40 soal, Rina menjawab 32 soal benar dan 5 soal salah. Skor yang diperoleh Rina adalah ....",
+                opsi: ["115", "118", "121", "128"],
+                benar: 0,
+                pembahasan: "Soal tidak dijawab = 40 - (32 + 5) = 3 soal.\nSkor benar = 32 × 4 = 128\nSkor salah = 5 × (-2) = -10\nSkor kosong = 3 × (-1) = -3\nTotal skor = 128 - 10 - 3 = 115."
+            },
+            {
+                id: "S04", bab: "Bab 1",
+                soal: "Hasil dari 2 ½ + 1 ¾ - 1 ⅛ adalah ....",
+                opsi: ["3 ⅛", "3 ¼", "2 ⅞", "3 ½"],
+                benar: 0,
+                pembahasan: "Ubah ke pecahan berpenyebut 8 (KPK dari 2, 4, dan 8):\n2 4/8 + 1 6/8 - 1 1/8 = (2 + 1 - 1) + (4 + 6 - 1)/8 = 2 + 9/8 = 3 ⅛."
+            },
+            {
+                id: "S05", bab: "Bab 1",
+                soal: "Lampu A menyala setiap 12 detik, lampu B setiap 15 detik, dan lampu C setiap 20 detik. Jika ketiga lampu menyala bersamaan pada pukul 10.15, pukul berapa ketiganya akan menyala bersamaan lagi?",
+                opsi: ["10.16", "10.17", "10.20", "10.45"],
+                benar: 0,
+                pembahasan: "Cari KPK dari 12, 15, dan 20:\n12 = 2² × 3\n15 = 3 × 5\n20 = 2² × 5\nKPK = 2² × 3 × 5 = 60 detik = 1 menit.\n10.15 + 1 menit = pukul 10.16."
+            },
+            {
+                id: "S06", bab: "Bab 1",
+                soal: "Urutan pecahan berikut dari yang terkecil ke terbesar adalah: 0,65 ; ⅝ ; 60% ; ⅔",
+                opsi: ["60% ; ⅝ ; 0,65 ; ⅔", "⅝ ; 60% ; 0,65 ; ⅔", "60% ; 0,65 ; ⅝ ; ⅔", "⅔ ; 0,65 ; ⅝ ; 60%"],
+                benar: 0,
+                pembahasan: "Ubah semua ke desimal 3 angka di belakang koma:\n• 60% = 0,600\n• ⅝ = 0,625\n• 0,65 = 0,650\n• ⅔ ≈ 0,667\nUrutan dari terkecil: 60% ; ⅝ ; 0,65 ; ⅔."
+            },
+
+            // --- BAB 2: BENTUK ALJABAR ---
+            {
+                id: "S07", bab: "Bab 2",
+                soal: "Koefisien variabel x dan konstanta dari bentuk aljabar 4x² - 7x + 9 berturut-turut adalah ....",
+                opsi: ["-7 dan 9", "7 dan 9", "4 dan 9", "-7 dan -9"],
+                benar: 0,
+                pembahasan: "Pada 4x² - 7x + 9:\n• Koefisien x² adalah 4\n• Koefisien x adalah -7\n• Konstanta (bilangan tanpa variabel) adalah 9."
+            },
+            {
+                id: "S08", bab: "Bab 2",
+                soal: "Bentuk sederhana dari 6a - 4b + 5 - 2a + 7b - 8 adalah ....",
+                opsi: ["4a + 3b - 3", "4a - 3b - 3", "8a + 3b - 3", "4a + 11b - 13"],
+                benar: 0,
+                pembahasan: "Kelompokkan suku-suku sejenis:\n= (6a - 2a) + (-4b + 7b) + (5 - 8)\n= 4a + 3b - 3."
+            },
+            {
+                id: "S09", bab: "Bab 2",
+                soal: "Hasil pengurangan 2p - 5q dari 7p + 3q adalah ....",
+                opsi: ["5p + 8q", "-5p - 8q", "5p - 2q", "9p - 2q"],
+                benar: 0,
+                pembahasan: "Kata 'dari' berarti bentuk kedua dikurangi bentuk pertama:\n(7p + 3q) - (2p - 5q) = 7p + 3q - 2p + 5q = 5p + 8q."
+            },
+            {
+                id: "S10", bab: "Bab 2",
+                soal: "Hasil penjabaran dari (2x - 3)(x + 4) adalah ....",
+                opsi: ["2x² + 5x - 12", "2x² - 5x - 12", "2x² + 11x - 12", "2x² + 5x + 12"],
+                benar: 0,
+                pembahasan: "Kalikan setiap suku:\n2x(x) + 2x(4) - 3(x) - 3(4)\n= 2x² + 8x - 3x - 12\n= 2x² + 5x - 12."
+            },
+            {
+                id: "S11", bab: "Bab 2",
+                soal: "Sebuah persegi panjang memiliki ukuran panjang (3x + 2) cm dan lebar (2x - 1) cm. Keliling persegi panjang tersebut dalam x adalah ....",
+                opsi: ["(10x + 2) cm", "(5x + 1) cm", "(10x + 6) cm", "(6x² + x - 2) cm"],
+                benar: 0,
+                pembahasan: "Keliling = 2 × (panjang + lebar)\n= 2 × ((3x + 2) + (2x - 1))\n= 2 × (5x + 1) = (10x + 2) cm."
+            },
+            {
+                id: "S12", bab: "Bab 2",
+                soal: "Jika nilai a = -3 dan b = 4, maka nilai dari 2a² - 3ab adalah ....",
+                opsi: ["54", "-18", "18", "-54"],
+                benar: 0,
+                pembahasan: "Substitusikan a = -3 dan b = 4:\n2(-3)² - 3(-3)(4) = 2(9) - (-36) = 18 + 36 = 54."
+            },
+
+            // --- BAB 3: PLSV & PtLSV ---
+            {
+                id: "S13", bab: "Bab 3",
+                soal: "Penyelesaian dari persamaan 5x - 8 = 3x + 12 adalah ....",
+                opsi: ["x = 10", "x = 2", "x = -10", "x = 5"],
+                benar: 0,
+                pembahasan: "5x - 8 = 3x + 12\n5x - 3x = 12 + 8\n2x = 20 → x = 10."
+            },
+            {
+                id: "S14", bab: "Bab 3",
+                soal: "Jika 3(x + 2) - 4 = 2(x + 5), maka nilai dari x + 3 adalah ....",
+                opsi: ["11", "8", "5", "14"],
+                benar: 0,
+                pembahasan: "Jabarkan kedua ruas:\n3x + 6 - 4 = 2x + 10\n3x + 2 = 2x + 10\n3x - 2x = 10 - 2 → x = 8.\nMaka nilai x + 3 = 8 + 3 = 11."
+            },
+            {
+                id: "S15", bab: "Bab 3",
+                soal: "Himpunan penyelesaian dari pertidaksamaan 4x + 7 > 2x - 5 untuk x bilangan bulat adalah ....",
+                opsi: ["{-5, -4, -3, ...}", "{-7, -8, -9, ...}", "{-6, -5, -4, ...}", "{7, 8, 9, ...}"],
+                benar: 0,
+                pembahasan: "4x + 7 > 2x - 5\n4x - 2x > -5 - 7\n2x > -12 → x > -6.\nBilangan bulat yang lebih besar dari -6 adalah {-5, -4, -3, ...}."
+            },
+            {
+                id: "S16", bab: "Bab 3",
+                soal: "Penyelesaian dari pertidaksamaan 5 - 2x ≥ 13 adalah ....",
+                opsi: ["x ≤ -4", "x ≥ -4", "x ≤ 4", "x ≥ 4"],
+                benar: 0,
+                pembahasan: "5 - 2x ≥ 13\n-2x ≥ 13 - 5\n-2x ≥ 8\nBagi kedua ruas dengan -2 (tanda dibalik): x ≤ -4."
+            },
+            {
+                id: "S17", bab: "Bab 3",
+                soal: "Jumlah tiga bilangan genap berurutan adalah 72. Bilangan terbesar di antara ketiga bilangan tersebut adalah ....",
+                opsi: ["26", "24", "22", "28"],
+                benar: 0,
+                pembahasan: "Misalkan tiga bilangan genap berurutan: x, (x + 2), dan (x + 4).\nx + (x + 2) + (x + 4) = 72\n3x + 6 = 72 → 3x = 66 → x = 22.\nBilangan terbesar = x + 4 = 22 + 4 = 26."
+            },
+            {
+                id: "S18", bab: "Bab 3",
+                soal: "Umur Ibu saat ini 3 kali umur Ani. Jika selisih umur mereka adalah 26 tahun, maka umur Ani 5 tahun yang akan datang adalah ....",
+                opsi: ["18 tahun", "13 tahun", "39 tahun", "21 tahun"],
+                benar: 0,
+                pembahasan: "Misal umur Ani sekarang = x, maka umur Ibu = 3x.\n3x - x = 26 → 2x = 26 → x = 13 tahun.\nUmur Ani 5 tahun lagi = 13 + 5 = 18 tahun."
+            },
+
+            // --- BAB 4: PERBANDINGAN & ARITMETIKA SOSIAL ---
+            {
+                id: "S19", bab: "Bab 4",
+                soal: "Perbandingan uang Budi dan Cici adalah 3 : 5. Jika jumlah uang mereka Rp120.000,00, maka selisih uang mereka adalah ....",
+                opsi: ["Rp30.000,00", "Rp45.000,00", "Rp75.000,00", "Rp24.000,00"],
+                benar: 0,
+                pembahasan: "Selisih rasio = 5 - 3 = 2.\nJumlah rasio = 5 + 3 = 8.\nSelisih uang = (2 / 8) × Rp120.000 = ¼ × Rp120.000 = Rp30.000,00."
+            },
+            {
+                id: "S20", bab: "Bab 4",
+                soal: "Jarak dua kota pada peta dengan skala 1 : 1.500.000 adalah 6 cm. Jarak sebenarnya kedua kota tersebut adalah ....",
+                opsi: ["90 km", "9 km", "900 km", "25 km"],
+                benar: 0,
+                pembahasan: "Jarak sebenarnya = Jarak peta × Skala\n= 6 cm × 1.500.000 = 9.000.000 cm.\nUbah ke km (bagi 100.000) = 90 km."
+            },
+            {
+                id: "S21", bab: "Bab 4",
+                soal: "Persediaan pakan ternak cukup untuk 30 ekor sapi selama 16 hari. Jika peternak menjual 6 ekor sapi, pakan tersebut akan habis dalam waktu ....",
+                opsi: ["20 hari", "12 hari", "18 hari", "24 hari"],
+                benar: 0,
+                pembahasan: "Sisa sapi = 30 - 6 = 24 ekor.\nGunakan perbandingan berbalik nilai:\n30 × 16 = 24 × H\n480 = 24H → H = 480 ÷ 24 = 20 hari."
+            },
+            {
+                id: "S22", bab: "Bab 4",
+                soal: "Seorang pedagang membeli sepeda bekas seharga Rp800.000,00 lalu memperbaikinya dengan biaya Rp200.000,00. Jika sepeda dijual seharga Rp1.150.000,00, persentase keuntungannya adalah ....",
+                opsi: ["15%", "12%", "20%", "35%"],
+                benar: 0,
+                pembahasan: "Total modal = Rp800.000 + Rp200.000 = Rp1.000.000.\nUntung = Rp1.150.000 - Rp1.000.000 = Rp150.000.\n% Untung = (150.000 / 1.000.000) × 100% = 15%."
+            },
+            {
+                id: "S23", bab: "Bab 4",
+                soal: "Sebuah toko memberikan diskon 20% untuk sebuah jaket berlabel harga Rp250.000,00. Harga jaket yang harus dibayar pembeli adalah ....",
+                opsi: ["Rp200.000,00", "Rp50.000,00", "Rp230.000,00", "Rp180.000,00"],
+                benar: 0,
+                pembahasan: "Besar diskon = 20% × Rp250.000 = Rp50.000.\nHarga bayar = Rp250.000 - Rp50.000 = Rp200.000,00."
+            },
+            {
+                id: "S24", bab: "Bab 4",
+                soal: "Pada karung beras tertulis Bruto 50 kg dan Tara 2%. Berat bersih (Neto) beras dalam karung tersebut adalah ....",
+                opsi: ["49 kg", "48 kg", "49,8 kg", "1 kg"],
+                benar: 0,
+                pembahasan: "Tara = 2% × 50 kg = 1 kg.\nNeto = Bruto - Tara = 50 kg - 1 kg = 49 kg."
+            },
+
+            // --- BAB 5: GARIS, SUDUT & BANGUN DATAR ---
+            {
+                id: "S25", bab: "Bab 5",
+                soal: "Besar penyiku dari sudut 38° adalah ....",
+                opsi: ["52°", "142°", "62°", "38°"],
+                benar: 0,
+                pembahasan: "Jumlah dua sudut berpenyiku adalah 90°.\nPenyiku = 90° - 38° = 52°."
+            },
+            {
+                id: "S26", bab: "Bab 5",
+                soal: "Dua sudut saling berpelurus memiliki perbandingan 4 : 5. Besar sudut yang terbesar adalah ....",
+                opsi: ["100°", "80°", "50°", "120°"],
+                benar: 0,
+                pembahasan: "Jumlah sudut berpelurus = 180°.\nSudut terbesar = (5 / (4 + 5)) × 180° = (5/9) × 180° = 100°."
+            },
+            {
+                id: "S27", bab: "Bab 5",
+                soal: "Besar sudut-sudut suatu segitiga adalah (2x)°, (3x)°, dan (4x)°. Besar sudut terkecil segitiga tersebut adalah ....",
+                opsi: ["40°", "20°", "60°", "80°"],
+                benar: 0,
+                pembahasan: "Jumlah sudut segitiga = 180°.\n2x + 3x + 4x = 180° → 9x = 180° → x = 20°.\nSudut terkecil = 2x = 2(20°) = 40°."
+            },
+            {
+                id: "S28", bab: "Bab 5",
+                soal: "Sebuah taman berbentuk belah ketupat memiliki panjang diagonal 16 m dan 12 m. Luas taman tersebut adalah ....",
+                opsi: ["96 m²", "192 m²", "48 m²", "28 m²"],
+                benar: 0,
+                pembahasan: "Luas belah ketupat = ½ × d₁ × d₂\n= ½ × 16 × 12 = 8 × 12 = 96 m²."
+            },
+            {
+                id: "S29", bab: "Bab 5",
+                soal: "Trapesium sama kaki memiliki panjang sisi sejajar 10 cm dan 22 cm, serta tinggi 8 cm. Luas trapesium tersebut adalah ....",
+                opsi: ["128 cm²", "256 cm²", "88 cm²", "176 cm²"],
+                benar: 0,
+                pembahasan: "Luas trapesium = ½ × (sisi atas + sisi bawah) × tinggi\n= ½ × (10 + 22) × 8 = ½ × 32 × 8 = 128 cm²."
+            },
+            {
+                id: "S30", bab: "Bab 5",
+                soal: "Keliling sebuah persegi adalah 64 cm. Luas persegi tersebut adalah ....",
+                opsi: ["256 cm²", "128 cm²", "32 cm²", "64 cm²"],
+                benar: 0,
+                pembahasan: "Panjang sisi persegi (s) = Keliling ÷ 4 = 64 ÷ 4 = 16 cm.\nLuas persegi = s × s = 16 × 16 = 256 cm²."
+            },
+
+            // --- BAB 6: PENYAJIAN DATA (STATISTIKA) ---
+            {
+                id: "S31", bab: "Bab 6",
+                soal: "Dalam diagram lingkaran kegemaran olahraga 180 siswa, sepak bola menempati 40%, bulu tangkis 25%, renang 20%, dan sisanya basket. Banyak siswa yang gemar basket adalah ....",
+                opsi: ["27 siswa", "15 siswa", "36 siswa", "45 siswa"],
+                benar: 0,
+                pembahasan: "Persentase basket = 100% - (40% + 25% + 20%) = 15%.\nJumlah siswa basket = 15% × 180 = (15/100) × 180 = 27 siswa."
+            },
+            {
+                id: "S32", bab: "Bab 6",
+                soal: "Data pekerjaan orang tua 240 siswa disajikan dalam diagram lingkaran. Jika sektor PNS memiliki sudut pusat 105°, banyak orang tua yang bekerja sebagai PNS adalah ....",
+                opsi: ["70 orang", "60 orang", "84 orang", "105 orang"],
+                benar: 0,
+                pembahasan: "Jumlah PNS = (105° / 360°) × 240\nSederhanakan 240/360 = 2/3:\n= 105 × (2/3) = 35 × 2 = 70 orang."
+            },
+            {
+                id: "S33", bab: "Bab 6",
+                soal: "Tabel nilai ulangan Matematika: Nilai 6 (4 siswa), Nilai 7 (8 siswa), Nilai 8 (10 siswa), Nilai 9 (5 siswa), Nilai 10 (3 siswa). Jika KKM adalah 8, banyak siswa yang lulus KKM adalah ....",
+                opsi: ["18 siswa", "12 siswa", "10 siswa", "26 siswa"],
+                benar: 0,
+                pembahasan: "Siswa yang lulus KKM (nilai ≥ 8) adalah yang mendapat nilai 8, 9, dan 10:\n= 10 + 5 + 3 = 18 siswa."
+            },
+            {
+                id: "S34", bab: "Bab 6",
+                soal: "Diagram batang menunjukkan hasil panen padi: Tahun 2022 = 45 ton, Tahun 2023 = 60 ton, Tahun 2024 = 55 ton, Tahun 2025 = 75 ton. Kenaikan panen tertinggi terjadi pada tahun ....",
+                opsi: ["2025", "2023", "2024", "2022"],
+                benar: 0,
+                pembahasan: "• Kenaikan 2022 ke 2023 = 60 - 45 = 15 ton.\n• 2023 ke 2024 turun 5 ton.\n• Kenaikan 2024 ke 2025 = 75 - 55 = 20 ton (Tertinggi)."
+            },
+            {
+                id: "S35", bab: "Bab 6",
+                soal: "Penyajian data yang paling tepat digunakan untuk menggambarkan perkembangan suhu badan pasien dari pagi hingga malam hari adalah ....",
+                opsi: ["Diagram garis", "Diagram lingkaran", "Piktogram", "Diagram batang bertingkat"],
+                benar: 0,
+                pembahasan: "Diagram garis sangat efektif untuk menunjukkan perubahan atau tren data yang berkelanjutan dari waktu ke waktu."
+            },
+            {
+                id: "S36", bab: "Bab 6",
+                soal: "Diketahui data berat badan (kg) 7 siswa: 42, 45, 40, 48, 45, 43, 45. Selisih data terbesar dan terkecil (jangkauan) adalah ....",
+                opsi: ["8 kg", "5 kg", "6 kg", "3 kg"],
+                benar: 0,
+                pembahasan: "Data terbesar = 48 kg.\nData terkecil = 40 kg.\nSelisih (jangkauan) = 48 - 40 = 8 kg."
+            }
+        ];
+
+        // =========================================================================
+        // 3. MANAJEMEN PENYIMPANAN LOKAL (LOCALSTORAGE)
+        // =========================================================================
+        const STORAGE_KEY = 'ruang_belajar_mtk_smp1_v1';
+
+        let appState = {
+            completedBabs: [],      // array id bab yang telah ditandai selesai, misal ['bab1', 'bab2']
+            wrongQuestionIds: [],   // array id soal yang masih salah, misal ['S01', 'S14']
+            quizHistory: []         // array riwayat sesi kuis
+        };
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = {
+                        completedBabs: Array.isArray(parsed.completedBabs) ? parsed.completedBabs : [],
+                        wrongQuestionIds: Array.isArray(parsed.wrongQuestionIds) ? parsed.wrongQuestionIds : [],
+                        quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : []
+                    };
+                }
+            } catch (e) {
+                console.warn('Gagal memuat penyimpanan lokal:', e);
+            }
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                updateAllProgressUI();
+            } catch (e) {
+                console.warn('Gagal menyimpan progres:', e);
+            }
+        }
+
+        // =========================================================================
+        // 4. MODAL KUSTOM (MENGGANTIKAN ALERT & CONFIRM)
+        // =========================================================================
+        function showModal({ title, message, type = 'info', confirmText = 'Mengerti', cancelText = null, onConfirm = null }) {
+            const modal = document.getElementById('customModal');
+            const titleEl = document.getElementById('modalTitle');
+            const msgEl = document.getElementById('modalMessage');
+            const confirmBtn = document.getElementById('modalConfirmBtn');
+            const cancelBtn = document.getElementById('modalCancelBtn');
+            const iconWrap = document.getElementById('modalIconWrap');
+            const iconEl = document.getElementById('modalIcon');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            confirmBtn.textContent = confirmText;
+
+            if (type === 'danger') {
+                iconWrap.className = 'w-10 h-10 rounded-xl flex items-center justify-center bg-rose-100 text-rose-600';
+                iconEl.setAttribute('data-lucide', 'alert-triangle');
+                confirmBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow-sm transition';
+            } else {
+                iconWrap.className = 'w-10 h-10 rounded-xl flex items-center justify-center bg-brand-100 text-brand-600';
+                iconEl.setAttribute('data-lucide', 'info');
+                confirmBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition';
+            }
+
+            if (cancelText) {
+                cancelBtn.textContent = cancelText;
+                cancelBtn.classList.remove('hidden');
+            } else {
+                cancelBtn.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+
+            const close = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            cancelBtn.onclick = close;
+            confirmBtn.onclick = () => {
+                close();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+        }
+
+        // =========================================================================
+        // 5. NAVIGASI ANTAR HALAMAN
+        // =========================================================================
+        let activeBabId = 'bab1';
+
+        function navigateTo(viewName) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update status tombol navigasi aktif
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-nav') === viewName;
+                if (isTarget) {
+                    btn.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'hover:text-slate-900');
+                } else {
+                    btn.classList.remove('bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'hover:text-slate-900');
+                }
+            });
+
+            if (viewName === 'materi') renderMateriView(activeBabId);
+            if (viewName === 'latihan') updateQuizSetupUI();
+            if (viewName === 'progres') updateAllProgressUI();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openBabDirectly(babId) {
+            activeBabId = babId;
+            navigateTo('materi');
+        }
+
+        // =========================================================================
+        // 6. RENDER HALAMAN BERANDA & MATERI
+        // =========================================================================
+        function renderHomeBabGrid() {
+            const grid = document.getElementById('homeBabGrid');
+            grid.innerHTML = MATERI_DATA.map(bab => {
+                const isDone = appState.completedBabs.includes(bab.id);
+                return `
+                    <div onclick="openBabDirectly('${bab.id}')" class="cursor-pointer group bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-brand-500/50 hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold">${bab.kode}</span>
+                                ${isDone 
+                                    ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Selesai</span>`
+                                    : `<span class="text-xs font-medium text-slate-400">Belum selesai</span>`
+                                }
+                            </div>
+                            <h4 class="font-display font-bold text-base text-slate-900 group-hover:text-brand-600 transition mb-1.5">${bab.judul}</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${bab.ringkasan}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-600">
+                            <span>Pelajari Materi & Contoh</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function renderMateriView(babId) {
+            activeBabId = babId;
+            const bab = MATERI_DATA.find(b => b.id === babId) || MATERI_DATA[0];
+            const isDone = appState.completedBabs.includes(bab.id);
+
+            // Render tombol tandai selesai
+            const completeBtn = document.getElementById('markCompleteBtn');
+            if (isDone) {
+                completeBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition flex items-center justify-center gap-2 shrink-0';
+                completeBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> Bab Telah Dikuasai`;
+            } else {
+                completeBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition flex items-center justify-center gap-2 shrink-0';
+                completeBtn.innerHTML = `<i data-lucide="circle-check" class="w-4 h-4"></i> Tandai Sudah Dipelajari`;
+            }
+
+            // Render tab bab
+            const tabContainer = document.getElementById('materiTabContainer');
+            tabContainer.innerHTML = MATERI_DATA.map(item => {
+                const active = item.id === bab.id;
+                const done = appState.completedBabs.includes(item.id);
+                return `
+                    <button onclick="renderMateriView('${item.id}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 border ${
+                        active 
+                        ? 'bg-brand-600 text-white border-brand-600 shadow-sm' 
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    }">
+                        <span>${item.kode}: ${item.judul.split('&')[0]}</span>
+                        ${done ? `<i data-lucide="check" class="w-3.5 h-3.5 ${active ? 'text-white' : 'text-emerald-600'}"></i>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            // Render konten materi + contoh soal bertahap
+            const contentArea = document.getElementById('materiContentArea');
+            contentArea.innerHTML = `
+                <!-- Kartu Konsep Inti -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">${bab.kode}</span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">${bab.judul}</h3>
+                        <p class="text-sm text-slate-600 mt-1">${bab.ringkasan}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${bab.konsepInti.map(k => `
+                            <div class="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/60 space-y-2">
+                                <h4 class="font-display font-bold text-sm sm:text-base text-slate-900">${k.subjudul}</h4>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${k.isi}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Kartu Contoh Soal & Pembahasan Bertahap -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900">Contoh Soal & Pembahasan Bertahap</h4>
+                            <p class="text-xs text-slate-500">Pelajari alur penyelesaian langkah demi langkah sebelum berlatih mandiri.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${bab.contohSoal.map((cs, idx) => `
+                            <div class="rounded-2xl border border-amber-200/70 bg-amber-50/30 p-5 space-y-3">
+                                <div class="flex items-start gap-3">
+                                    <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-extrabold shrink-0">Contoh ${idx + 1}</span>
+                                    <p class="font-semibold text-sm sm:text-base text-slate-900">${cs.pertanyaan}</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-4 border border-slate-200/70 space-y-2">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Penyelesaian Bertahap:</p>
+                                    <ol class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                                        ${cs.langkah.map(step => `<li class="leading-relaxed">${step}</li>`).join('')}
+                                    </ol>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- Ajak Latihan Bab Ini -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 bg-brand-50/70 p-4 rounded-2xl border border-brand-100">
+                        <p class="text-xs sm:text-sm font-medium text-brand-900">Sudah paham konsep <strong>${bab.judul}</strong>? Uji kemampuanmu sekarang!</p>
+                        <button onclick="practiceSpecificBab('${bab.kode}')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition flex items-center justify-center gap-2 shrink-0">
+                            <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i> Latihan Soal ${bab.kode}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            lucide.createIcons();
+        }
+
+        function toggleCurrentBabComplete() {
+            const idx = appState.completedBabs.indexOf(activeBabId);
+            if (idx === -1) {
+                appState.completedBabs.push(activeBabId);
+            } else {
+                appState.completedBabs.splice(idx, 1);
+            }
+            saveProgress();
+            renderMateriView(activeBabId);
+            renderHomeBabGrid();
+        }
+
+        function practiceSpecificBab(babKode) {
+            navigateTo('latihan');
+            document.getElementById('quizTopicSelect').value = babKode;
+            selectQuestionCount(10);
+        }
+
+        // =========================================================================
+        // 7. LOGIKA EVALUASI & PENGACAKAN SOAL / OPSI JAWABAN
+        // =========================================================================
+        let selectedQCount = 10;
+        let currentQuizSession = {
+            mode: 'normal', // 'normal' atau 'wrong_only'
+            topicLabel: '',
+            questions: [],  // berisi objek soal yang sudah diacak opsi jawabannya
+            userAnswers: [], // array indeks pilihan user (null jika belum dijawab)
+            currentIndex: 0
+        };
+
+        // Algoritma Fisher-Yates Shuffle untuk mengacak array secara adil
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function selectQuestionCount(count) {
+            selectedQCount = count;
+            document.querySelectorAll('.qcount-btn').forEach(btn => {
+                const val = parseInt(btn.getAttribute('data-qcount'), 10);
+                if (val === count) {
+                    btn.classList.add('border-brand-600', 'bg-brand-50/60', 'text-brand-700');
+                    btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+                } else {
+                    btn.classList.remove('border-brand-600', 'bg-brand-50/60', 'text-brand-700');
+                    btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+                }
+            });
+        }
+
+        function updateQuizSetupUI() {
+            selectQuestionCount(selectedQCount);
+            const wrongCount = appState.wrongQuestionIds.length;
+            const retryBtn = document.getElementById('retryWrongSetupBtn');
+            const badge = document.getElementById('retryWrongBadge');
+
+            if (wrongCount > 0) {
+                retryBtn.classList.remove('hidden');
+                badge.textContent = wrongCount;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+        }
+
+        function startNewQuiz(mode = 'normal', customQuestionIds = null) {
+            let pool = [];
+            let topicLabel = '';
+
+            if (mode === 'wrong_only') {
+                const targetIds = customQuestionIds || appState.wrongQuestionIds;
+                pool = BANK_SOAL.filter(q => targetIds.includes(q.id));
+                if (pool.length === 0) {
+                    showModal({
+                        title: 'Tidak Ada Soal Salah',
+                        message: 'Hebat! Saat ini tidak ada daftar soal salah yang perlu diulang.'
+                    });
+                    return;
+                }
+                topicLabel = `Ulangi Soal Salah (${pool.length} Soal)`;
+            } else {
+                const selectedTopic = document.getElementById('quizTopicSelect').value;
+                if (selectedTopic === 'all') {
+                    pool = [...BANK_SOAL];
+                    topicLabel = 'Semua Bab (Campuran)';
+                } else {
+                    // Jika memilih 1 bab (6 soal), dan siswa memilih jumlah 10/20/30,
+                    // ambil seluruh soal bab tersebut lalu lengkapi sisanya dengan soal bab lain secara acak
+                    const babPool = BANK_SOAL.filter(q => q.bab === selectedTopic);
+                    const otherPool = shuffleArray(BANK_SOAL.filter(q => q.bab !== selectedTopic));
+                    if (selectedQCount <= babPool.length) {
+                        pool = babPool;
+                    } else {
+                        pool = [...babPool, ...otherPool.slice(0, selectedQCount - babPool.length)];
+                    }
+                    topicLabel = `${selectedTopic} (+ Pengayaan)`;
+                }
+            }
+
+            // Acak urutan soal
+            let shuffledQuestions = shuffleArray(pool);
+            if (mode === 'normal') {
+                shuffledQuestions = shuffledQuestions.slice(0, Math.min(selectedQCount, shuffledQuestions.length));
+            }
+
+            // Acak posisi pilihan jawaban (A, B, C, D) pada setiap soal
+            const preparedQuestions = shuffledQuestions.map(q => {
+                const indexedOptions = q.opsi.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === q.benar
+                }));
+                const shuffledOpts = shuffleArray(indexedOptions);
+                const newCorrectIndex = shuffledOpts.findIndex(o => o.isCorrect);
+
+                return {
+                    id: q.id,
+                    bab: q.bab,
+                    soal: q.soal,
+                    opsi: shuffledOpts.map(o => o.text),
+                    benar: newCorrectIndex,
+                    pembahasan: q.pembahasan
+                };
+            });
+
+            currentQuizSession = {
+                mode,
+                topicLabel,
+                questions: preparedQuestions,
+                userAnswers: new Array(preparedQuestions.length).fill(null),
+                currentIndex: 0
+            };
+
+            // Tampilkan panel kuis aktif
+            document.getElementById('quizSetupPanel').classList.add('hidden');
+            document.getElementById('quizResultPanel').classList.add('hidden');
+            document.getElementById('quizActivePanel').classList.remove('hidden');
+
+            document.getElementById('quizModeBadge').textContent = topicLabel;
+            document.getElementById('totalQNum').textContent = preparedQuestions.length;
+
+            renderActiveQuestion();
+        }
+
+        function renderActiveQuestion() {
+            const { questions, userAnswers, currentIndex } = currentQuizSession;
+            const q = questions[currentIndex];
+            const total = questions.length;
+
+            document.getElementById('currentQNum').textContent = currentIndex + 1;
+            document.getElementById('questionTopicTag').textContent = `${q.bab} • Kode ${q.id}`;
+            document.getElementById('questionText').textContent = `${currentIndex + 1}. ${q.soal}`;
+
+            const answered = userAnswers[currentIndex] !== null;
+            const statusEl = document.getElementById('questionAnsweredStatus');
+            statusEl.textContent = answered ? 'Sudah dijawab' : 'Belum dijawab';
+            statusEl.className = answered ? 'text-xs font-bold text-emerald-600' : 'text-xs font-medium text-slate-400';
+
+            // Update progress bar
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const pct = Math.round(((currentIndex + 1) / total) * 100);
+            document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+            // Render pills nomor soal
+            const pillsEl = document.getElementById('questionPills');
+            pillsEl.innerHTML = questions.map((_, idx) => {
+                const isCurr = idx === currentIndex;
+                const isAns = userAnswers[idx] !== null;
+                let cls = 'w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ';
+                if (isCurr) cls += 'bg-brand-600 text-white ring-2 ring-brand-300';
+                else if (isAns) cls += 'bg-emerald-100 text-emerald-800 border border-emerald-300';
+                else cls += 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+                return `<button onclick="jumpToQuestion(${idx})" class="${cls}">${idx + 1}</button>`;
+            }).join('');
+
+            // Render pilihan jawaban A, B, C, D
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = q.opsi.map((optText, optIdx) => {
+                const isSelected = userAnswers[currentIndex] === optIdx;
+                return `
+                    <button onclick="selectOption(${optIdx})" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 ${
+                        isSelected 
+                        ? 'border-brand-600 bg-brand-50/70 text-brand-950 shadow-sm' 
+                        : 'border-slate-200 hover:border-brand-300 hover:bg-slate-50 text-slate-700'
+                    }">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold shrink-0 ${
+                            isSelected ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600'
+                        }">${letters[optIdx]}</span>
+                        <span class="text-sm sm:text-base font-medium">${optText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Atur tombol Prev / Next / Finish
+            document.getElementById('prevQBtn').disabled = currentIndex === 0;
+            if (currentIndex === total - 1) {
+                document.getElementById('nextQBtn').classList.add('hidden');
+                document.getElementById('finishQuizBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('nextQBtn').classList.remove('hidden');
+                document.getElementById('finishQuizBtn').classList.add('hidden');
+            }
+
+            lucide.createIcons();
+        }
+
+        function selectOption(optIdx) {
+            currentQuizSession.userAnswers[currentQuizSession.currentIndex] = optIdx;
+            renderActiveQuestion();
+        }
+
+        function jumpToQuestion(idx) {
+            currentQuizSession.currentIndex = idx;
+            renderActiveQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuizSession.currentIndex > 0) {
+                currentQuizSession.currentIndex--;
+                renderActiveQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuizSession.currentIndex < currentQuizSession.questions.length - 1) {
+                currentQuizSession.currentIndex++;
+                renderActiveQuestion();
+            }
+        }
+
+        function confirmQuitQuiz() {
+            showModal({
+                title: 'Batalkan Sesi Evaluasi?',
+                message: 'Progres pengerjaan pada sesi ini tidak akan disimpan jika kamu keluar sekarang.',
+                type: 'danger',
+                confirmText: 'Ya, Keluar',
+                cancelText: 'Lanjut Mengerjakan',
+                onConfirm: () => resetToQuizSetup()
+            });
+        }
+
+        function resetToQuizSetup() {
+            document.getElementById('quizActivePanel').classList.add('hidden');
+            document.getElementById('quizResultPanel').classList.add('hidden');
+            document.getElementById('quizSetupPanel').classList.remove('hidden');
+            updateQuizSetupUI();
+        }
+
+        // =========================================================================
+        // 8. PENILAIAN OTOMATIS, PEMBAHASAN & PENYIMPANAN SOAL SALAH
+        // =========================================================================
+        let lastSessionWrongIds = [];
+        let lastReviewItems = [];
+
+        function submitQuiz() {
+            const unansweredCount = currentQuizSession.userAnswers.filter(a => a === null).length;
+            if (unansweredCount > 0) {
+                showModal({
+                    title: 'Masih Ada Soal Kosong',
+                    message: `Kamu belum menjawab ${unansweredCount} soal. Soal yang kosong akan dianggap salah. Tetap selesaikan evaluasi sekarang?`,
+                    confirmText: 'Selesaikan & Koreksi',
+                    cancelText: 'Periksa Lagi',
+                    onConfirm: () => finalizeAndGradeQuiz()
+                });
+            } else {
+                finalizeAndGradeQuiz();
+            }
+        }
+
+        function finalizeAndGradeQuiz() {
+            const { questions, userAnswers, topicLabel } = currentQuizSession;
+            let correctCount = 0;
+            const sessionWrongIds = [];
+            const reviewItems = [];
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.benar;
+
+                if (isCorrect) {
+                    correctCount++;
+                    // Jika sebelumnya soal ini ada di daftar salah, hapus karena sekarang sudah benar!
+                    const existingIdx = appState.wrongQuestionIds.indexOf(q.id);
+                    if (existingIdx !== -1) {
+                        appState.wrongQuestionIds.splice(existingIdx, 1);
+                    }
+                } else {
+                    sessionWrongIds.push(q.id);
+                    // Tambahkan ke daftar soal salah tersimpan jika belum ada
+                    if (!appState.wrongQuestionIds.includes(q.id)) {
+                        appState.wrongQuestionIds.push(q.id);
+                    }
+                }
+
+                reviewItems.push({
+                    number: idx + 1,
+                    question: q,
+                    userAnswerIndex: userAns,
+                    isCorrect
+                });
+            });
+
+            const total = questions.length;
+            const wrongCount = total - correctCount;
+            const score = Math.round((correctCount / total) * 100);
+
+            // Simpan riwayat evaluasi ke localStorage
+            const now = new Date();
+            const timestamp = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' +
+                              now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+            appState.quizHistory.unshift({
+                timestamp,
+                topic: topicLabel,
+                total,
+                correct: correctCount,
+                wrong: wrongCount,
+                score
+            });
+
+            saveProgress();
+
+            lastSessionWrongIds = sessionWrongIds;
+            lastReviewItems = reviewItems;
+
+            // Tampilkan layar hasil
+            document.getElementById('quizActivePanel').classList.add('hidden');
+            document.getElementById('quizResultPanel').classList.remove('hidden');
+
+            document.getElementById('resultScoreDisplay').textContent = score;
+            document.getElementById('resTotalQ').textContent = total;
+            document.getElementById('resCorrectQ').textContent = correctCount;
+            document.getElementById('resWrongQ').textContent = wrongCount;
+
+            const predEl = document.getElementById('resultPredicate');
+            const badgeIcon = document.getElementById('resultBadgeIcon');
+            if (score >= 85) {
+                predEl.textContent = 'Luar Biasa! Penguasaan Materi Sangat Baik';
+                predEl.className = 'text-base font-bold text-emerald-600 mt-2';
+                badgeIcon.className = 'w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-emerald-100 text-emerald-600';
+            } else if (score >= 70) {
+                predEl.textContent = 'Bagus! Sudah Melampaui Batas Tuntas';
+                predEl.className = 'text-base font-bold text-brand-600 mt-2';
+                badgeIcon.className = 'w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-brand-100 text-brand-600';
+            } else {
+                predEl.textContent = 'Terus Berlatih! Pelajari Pembahasan di Bawah Ini';
+                predEl.className = 'text-base font-bold text-amber-600 mt-2';
+                badgeIcon.className = 'w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-amber-100 text-amber-600';
+            }
+
+            // Tombol ulangi soal yang salah pada sesi ini
+            const retryBtn = document.getElementById('retryCurrentWrongBtn');
+            if (wrongCount > 0) {
+                retryBtn.classList.remove('hidden');
+                document.getElementById('sessionWrongCount').textContent = wrongCount;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+
+            filterReview('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function retrySessionWrongQuestions() {
+            if (lastSessionWrongIds.length > 0) {
+                startNewQuiz('wrong_only', lastSessionWrongIds);
+            }
+        }
+
+        function filterReview(mode) {
+            const btnAll = document.getElementById('revFilterAll');
+            const btnWrong = document.getElementById('revFilterWrong');
+
+            if (mode === 'all') {
+                btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white';
+                btnWrong.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600';
+            } else {
+                btnWrong.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white';
+                btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600';
+            }
+
+            const items = mode === 'wrong' ? lastReviewItems.filter(i => !i.isCorrect) : lastReviewItems;
+            const container = document.getElementById('reviewListContainer');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            if (items.length === 0) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Tidak ada jawaban yang salah pada sesi ini. Kerja bagus!</div>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => {
+                const { number, question, userAnswerIndex, isCorrect } = item;
+                const userText = userAnswerIndex !== null ? `${letters[userAnswerIndex]}. ${question.opsi[userAnswerIndex]}` : 'Tidak dijawab';
+                const correctText = `${letters[question.benar]}. ${question.opsi[question.benar]}`;
+
+                return `
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl border-l-4 ${isCorrect ? 'border-l-emerald-500' : 'border-l-rose-500'} border border-slate-200/80 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-500">Nomor ${number} &bull; ${question.bab}</span>
+                            ${isCorrect 
+                                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold"><i data-lucide="check" class="w-3.5 h-3.5"></i> Benar</span>`
+                                : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold"><i data-lucide="x" class="w-3.5 h-3.5"></i> Kurang Tepat</span>`
+                            }
+                        </div>
+
+                        <p class="font-semibold text-sm sm:text-base text-slate-900">${question.soal}</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-50/70 text-emerald-900 border border-emerald-200/60' : 'bg-rose-50/70 text-rose-900 border border-rose-200/60'}">
+                                <span class="block text-xs font-bold opacity-75">Jawaban Kamu:</span>
+                                <span class="font-semibold">${userText}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-emerald-50/70 text-emerald-900 border border-emerald-200/60">
+                                <span class="block text-xs font-bold opacity-75">Kunci Jawaban Benar:</span>
+                                <span class="font-semibold">${correctText}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-700">Pembahasan Langkah demi Langkah:</p>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${question.pembahasan}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 9. PEMBARUAN HALAMAN PROGRES & STATISTIK
+        // =========================================================================
+        function updateAllProgressUI() {
+            // Statistik di Beranda
+            document.getElementById('statMateriCount').textContent = `${appState.completedBabs.length} / ${MATERI_DATA.length} Bab`;
+            document.getElementById('statQuizCount').textContent = `${appState.quizHistory.length} Kali`;
+            document.getElementById('statWrongCount').textContent = `${appState.wrongQuestionIds.length} Soal`;
+
+            if (appState.quizHistory.length > 0) {
+                const maxScore = Math.max(...appState.quizHistory.map(h => h.score));
+                document.getElementById('statBestScore').textContent = maxScore;
+            } else {
+                document.getElementById('statBestScore').textContent = '-';
+            }
+
+            // Daftar Ketuntasan Materi di Halaman Progres
+            const babListEl = document.getElementById('progressBabList');
+            babListEl.innerHTML = MATERI_DATA.map(bab => {
+                const done = appState.completedBabs.includes(bab.id);
+                return `
+                    <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                        <div>
+                            <span class="text-xs font-bold text-brand-600">${bab.kode}</span>
+                            <p class="text-sm font-bold text-slate-800">${bab.judul}</p>
+                        </div>
+                        <button onclick="openBabDirectly('${bab.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                            done ? 'bg-emerald-100 text-emerald-700' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+                        }">
+                            ${done ? '✓ Selesai' : 'Pelajari'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            // Daftar Soal Salah Tersimpan
+            const wrongListEl = document.getElementById('savedWrongList');
+            const retryWrongBtn = document.getElementById('progresRetryWrongBtn');
+            if (appState.wrongQuestionIds.length === 0) {
+                retryWrongBtn.disabled = true;
+                wrongListEl.innerHTML = `<div class="p-6 text-center rounded-2xl bg-emerald-50/60 border border-emerald-100 text-xs font-medium text-emerald-700">Tidak ada soal salah tersimpan. Pertahankan prestasimu!</div>`;
+            } else {
+                retryWrongBtn.disabled = false;
+                const wrongQs = BANK_SOAL.filter(q => appState.wrongQuestionIds.includes(q.id));
+                wrongListEl.innerHTML = wrongQs.map(q => `
+                    <div class="p-3 rounded-xl bg-rose-50/50 border border-rose-100 text-xs space-y-1">
+                        <span class="font-bold text-rose-700">${q.bab} (${q.id})</span>
+                        <p class="text-slate-700 line-clamp-2">${q.soal}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Tabel Riwayat Evaluasi
+            const tbody = document.getElementById('historyTableBody');
+            if (appState.quizHistory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-sm text-slate-400">Belum ada riwayat evaluasi. Mulai latihan soal pertamamu!</td></tr>`;
+            } else {
+                tbody.innerHTML = appState.quizHistory.map(h => `
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="py-3 px-4 text-xs text-slate-500 whitespace-nowrap">${h.timestamp}</td>
+                        <td class="py-3 px-4 font-semibold text-slate-800">${h.topic}</td>
+                        <td class="py-3 px-4 text-slate-600">${h.total} Soal</td>
+                        <td class="py-3 px-4">
+                            <span class="text-emerald-600 font-bold">${h.correct}</span> / <span class="text-rose-600 font-bold">${h.wrong}</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <span class="px-2.5 py-1 rounded-lg font-display font-extrabold text-xs ${
+                                h.score >= 75 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                            }">${h.score}</span>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function startWrongFromProgress() {
+            navigateTo('latihan');
+            startNewQuiz('wrong_only');
+        }
+
+        function confirmResetProgress() {
+            showModal({
+                title: 'Reset Seluruh Progres Belajar?',
+                message: 'Semua catatan bab selesai, riwayat nilai evaluasi, dan daftar soal salah di perangkat ini akan dihapus permanen.',
+                type: 'danger',
+                confirmText: 'Hapus Semua Data',
+                cancelText: 'Batal',
+                onConfirm: () => {
+                    appState = { completedBabs: [], wrongQuestionIds: [], quizHistory: [] };
+                    saveProgress();
+                    renderHomeBabGrid();
+                    showModal({
+                        title: 'Progres Direset',
+                        message: 'Seluruh data belajar berhasil dibersihkan. Kamu bisa memulai dari awal.'
+                    });
+                }
+            });
+        }
+
+        // =========================================================================
+        // 10. INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            renderHomeBabGrid();
+            updateAllProgressUI();
+            navigateTo('beranda');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
